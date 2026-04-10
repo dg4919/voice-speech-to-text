@@ -1,0 +1,10 @@
+{
+  "/assemblyai-streaming": {
+    "target": "https://streaming.assemblyai.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/assemblyai-streaming": ""
+    }
+  }
+}

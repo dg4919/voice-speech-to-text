@@ -1,0 +1,225 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+.stt-container {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// ─── Header ──────────────────────────────────────────────────────────────────
+.stt-header {
+  text-align: center;
+  padding: 16px 0 8px;
+
+  .header-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #1565c0;
+  }
+
+  h1 {
+    margin: 8px 0 4px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a237e;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    margin: 0;
+    color: #546e7a;
+    font-size: 0.95rem;
+  }
+}
+
+// ─── Status Row ───────────────────────────────────────────────────────────────
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+
+  .word-count {
+    font-size: 0.85rem;
+    color: #546e7a;
+    background: #e8eaf6;
+    padding: 2px 10px;
+    border-radius: 12px;
+  }
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  &.status-idle      { background: #e8f5e9; color: #2e7d32; }
+  &.status-connecting { background: #fff8e1; color: #f57f17; }
+  &.status-recording { background: #ffebee; color: #c62828; }
+  &.status-stopping  { background: #e3f2fd; color: #1565c0; }
+  &.status-error     { background: #fce4ec; color: #880e4f; }
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+
+  &.pulse {
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(1.4); }
+}
+
+// ─── Error Card ───────────────────────────────────────────────────────────────
+.error-card {
+  border: 1px solid #ef9a9a !important;
+  background-color: #fff8f8;
+
+  .error-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #c62828;
+
+    mat-icon { flex-shrink: 0; }
+  }
+}
+
+// ─── Transcript Card ──────────────────────────────────────────────────────────
+.transcript-card {
+  mat-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+}
+
+.transcript-box {
+  min-height: 200px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 16px;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  line-height: 1.7;
+  font-size: 1.05rem;
+
+  &.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: #9e9e9e;
+    font-style: italic;
+
+    mat-icon {
+      font-size: 36px;
+      width: 36px;
+      height: 36px;
+      opacity: 0.4;
+    }
+  }
+
+  .final-text {
+    color: #212121;
+  }
+
+  .partial-text {
+    color: #78909c;
+    font-style: italic;
+  }
+}
+
+// ─── Controls ─────────────────────────────────────────────────────────────────
+.controls {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  .record-btn,
+  .stop-btn {
+    min-width: 180px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+}
+
+// ─── Info Card ────────────────────────────────────────────────────────────────
+.info-card {
+  border: 1px solid #e3f2fd !important;
+  background-color: #f8fbff;
+
+  mat-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 8px;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: #37474f;
+    font-size: 0.9rem;
+    line-height: 1.5;
+
+    mat-icon {
+      flex-shrink: 0;
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      color: #1565c0;
+      margin-top: 2px;
+    }
+
+    code {
+      background: #e8eaf6;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+    }
+  }
+}
+
+// ─── Responsive ───────────────────────────────────────────────────────────────
+@media (max-width: 480px) {
+  .stt-header h1 { font-size: 1.5rem; }
+  .controls { flex-direction: column; align-items: center; }
+  .record-btn, .stop-btn { width: 100%; }
+}

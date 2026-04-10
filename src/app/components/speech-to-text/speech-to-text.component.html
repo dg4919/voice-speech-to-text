@@ -1,0 +1,109 @@
+<div class="stt-container">
+
+  <!-- Header -->
+  <div class="stt-header">
+    <mat-icon class="header-icon">mic</mat-icon>
+    <h1>Voice Speech to Text</h1>
+    <p class="subtitle">Powered by AssemblyAI real-time transcription</p>
+  </div>
+
+  <!-- Status Badge -->
+  <div class="status-row">
+    <span class="status-badge" [ngClass]="'status-' + status">
+      <span class="status-dot" [class.pulse]="isRecording"></span>
+      {{ statusLabel }}
+    </span>
+    <span *ngIf="isRecording" class="word-count">{{ wordCount }} words</span>
+  </div>
+
+  <!-- Error Alert -->
+  <mat-card *ngIf="errorMessage" class="error-card" appearance="outlined">
+    <mat-card-content>
+      <div class="error-content">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Transcript Area -->
+  <mat-card class="transcript-card" appearance="outlined">
+    <mat-card-header>
+      <mat-card-title>Transcript</mat-card-title>
+      <div class="card-actions">
+        <button
+          mat-icon-button
+          matTooltip="Copy transcript"
+          [disabled]="!finalTranscript"
+          (click)="copyToClipboard()">
+          <mat-icon>content_copy</mat-icon>
+        </button>
+        <button
+          mat-icon-button
+          matTooltip="Clear transcript"
+          [disabled]="!finalTranscript && !partialTranscript"
+          (click)="clearTranscript()">
+          <mat-icon>delete_outline</mat-icon>
+        </button>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="transcript-box" [class.empty]="!displayText">
+        <span *ngIf="!displayText" class="placeholder">
+          <mat-icon>record_voice_over</mat-icon>
+          <span>Your transcription will appear here...</span>
+        </span>
+
+        <span *ngIf="displayText">
+          <span class="final-text">{{ finalTranscript }}</span>
+          <span *ngIf="partialTranscript" class="partial-text"> {{ partialTranscript }}</span>
+        </span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Controls -->
+  <div class="controls">
+    <button
+      mat-fab
+      extended
+      color="primary"
+      class="record-btn"
+      (click)="startRecording()"
+      [disabled]="isRecording || isConnecting || isStopping">
+      <mat-icon>mic</mat-icon>
+      Start Recording
+    </button>
+
+    <button
+      mat-fab
+      extended
+      color="warn"
+      class="stop-btn"
+      (click)="stopRecording()"
+      [disabled]="!isRecording && !isConnecting">
+      <mat-icon>stop</mat-icon>
+      Stop Recording
+    </button>
+  </div>
+
+  <!-- Info Box -->
+  <mat-card class="info-card" appearance="outlined">
+    <mat-card-content>
+      <div class="info-item">
+        <mat-icon>info_outline</mat-icon>
+        <span>Ensure you have added your <strong>AssemblyAI API Key</strong> in <code>src/environments/environment.ts</code> before using this app.</span>
+      </div>
+      <div class="info-item">
+        <mat-icon>language</mat-icon>
+        <span>Allow microphone access when prompted by the browser.</span>
+      </div>
+      <div class="info-item">
+        <mat-icon>bolt</mat-icon>
+        <span>Transcription is real-time — results stream as you speak.</span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+</div>
